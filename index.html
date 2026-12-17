@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amazon-Preisrechner K60</title>
+<meta name="claude:search" content="Preisrechner für Amazon-Verkaufspreise: Einkaufspreis netto eingeben, Kategorie, Zielmarge und Versand wählen; der Rechner zeigt den empfohlenen Verkaufspreis inklusive MwSt. Ein Ringdiagramm und eine Liste zerlegen den Preis in Einkauf, Versand, Amazon-Gebühr, Mehrwertsteuer und Marge in Euro und Prozent. Kalkulationstool, Margenrechner, Amazon-Gebührenrechner mit runden Karten und Pill-Schaltern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f5,#111012);--card:light-dark(#fff,#1c1b1e);--soft:light-dark(#f4f4f6,#26252a);--ink:light-dark(#1A171B,#f3f2f4);--mute:light-dark(#6e6f73,#a09fa5);--line:light-dark(#e7e7ea,#323036);--red:#BA1422;--redsoft:light-dark(#fdecee,#3b1519);--amz:#F59E0B;--grey:light-dark(#9a9ba0,#77767c);--vat:light-dark(#d6d6da,#45434a);--ok:light-dark(#1f8a4c,#4cc283);--oksoft:light-dark(#e6f5ec,#17301f);--warn:light-dark(#b45309,#f0a14a);--warnsoft:light-dark(#fdf3e6,#33240f);--sh:0 1px 2px light-dark(rgba(20,20,30,.04),rgba(0,0,0,.3)),0 10px 30px light-dark(rgba(20,20,30,.06),rgba(0,0,0,.25))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;font-feature-settings:"tnum" 1,"cv11" 1;overflow-x:clip;-webkit-font-smoothing:antialiased}
+input,select,button{font:inherit;color:inherit}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:24px}
+.lgo{display:block;height:34px;aspect-ratio:150/90;background:url(data:image/png;base64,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) center/contain no-repeat}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}
+#gate .box{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:32px 28px;width:min(400px,100%);text-align:center}
+#gate .lgo{height:40px;margin:auto}#gate .lw{display:inline-block;background:#fff;border-radius:14px;padding:8px 12px}
+#gate h1{font-size:22px;margin:18px 0 4px}
+#gate p{color:var(--mute);font-size:14px;margin:0 0 20px}
+#gate .in2{margin-bottom:12px}#gate input{text-align:center;letter-spacing:.08em}
+#gate .btn{width:100%}
+#gate .err{color:var(--red);font-size:13.5px;min-height:20px;margin-top:10px}
+body.locked{overflow:hidden}
+</style>
+<div id="gate"><form class="box" id="gf">
+<span class="lw"><span class="lgo" role="img" aria-label="K60 Gitterrostsysteme"></span></span>
+<h1>Amazon-Preisrechner</h1>
+<p>Bitte Zugangscode eingeben</p>
+<div class="in2"><input id="gc" type="password" autocomplete="off" placeholder="Zugangscode" aria-label="Zugangscode"></div>
+<button class="btn p" type="submit">Öffnen</button>
+<div class="err" id="ge"></div>
+</form></div>
+<style>
+.nav{position:sticky;top:0;z-index:5;background:light-dark(rgba(255,255,255,.85),rgba(28,27,30,.85));backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1240px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.logo{background:#fff;border-radius:14px;padding:6px 10px;display:flex}
+.logo img{height:34px;width:auto;display:block}
+.nav b{font-size:17px;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:500;background:var(--soft);color:var(--mute)}
+.nav .pill{margin-left:auto}
+</style>
+<nav class="nav"><div class="in">
+<span class="logo"><span class="lgo" role="img" aria-label="K60 Gitterrostsysteme"></span></span>
+<b>Amazon-Preisrechner</b>
+<span class="pill">Alle Beträge in Euro</span>
+</div></nav>
+<style>
+main{max-width:1240px;margin:auto;padding:24px 20px 40px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.grp{padding:18px 0;border-top:1px solid var(--line)}.grp:first-of-type{border-top:0;padding-top:4px}
+.gt{font-size:12.5px;font-weight:600;color:var(--mute);margin:0 0 12px}
+.fld{margin-bottom:14px}.fld:last-child{margin-bottom:0}
+.fld>label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:500;margin-bottom:7px}
+.fld>label span{color:var(--mute);font-weight:400}
+.in2{display:flex;align-items:center;background:var(--soft);border:1.5px solid transparent;border-radius:14px;min-height:50px;transition:border-color .15s,background .15s}
+.in2:hover{border-color:var(--line)}
+.in2:focus-within{border-color:var(--red);background:var(--card)}
+.in2 input,.in2 select{flex:1;border:0;background:transparent;padding:12px 14px;font-size:16px;outline:none;width:100%;appearance:none;-webkit-appearance:none}
+.in2 select{cursor:pointer;padding-right:0}
+.in2 .u{margin-right:8px;border-radius:999px;background:var(--card);padding:4px 10px;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.in2 .chev{margin-right:16px;color:var(--mute);pointer-events:none}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}input[type=number]{-moz-appearance:textfield}
+.seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{position:relative;z-index:1;border:0;background:transparent;border-radius:999px;min-height:42px;font-size:14px;font-weight:500;color:var(--mute);cursor:pointer;transition:color .15s}
+.seg button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.seg .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.3,.7,.2,1)}
+.seg button:focus-visible,.rb:focus-visible,.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.step{display:flex;align-items:center;gap:10px}
+.rb{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:20px;cursor:pointer;flex:none}
+.rb:hover{background:var(--line)}
+.step .in2{flex:1}
+.note{font-size:12.5px;color:var(--mute);margin:8px 2px 0;display:flex;gap:6px;align-items:flex-start}
+.note i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--soft);font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:600;min-height:40px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:500;color:var(--mute)}
+details[open] summary::after{content:"–"}
+.tg{display:flex;flex:none;margin-right:6px;background:var(--card);border-radius:999px;padding:3px;gap:2px}
+.tg button{border:0;background:transparent;border-radius:999px;padding:4px 10px;min-height:32px;font-size:12.5px;color:var(--mute);cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--card);font-weight:600}
+.tg button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
+.btns{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;min-height:48px;border-radius:999px;border:0;font-weight:600;cursor:pointer;transition:transform .1s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn.p{background:var(--ink);color:var(--card)}
+.btn.s{background:var(--soft)}
+</style>
+<main>
+<section class="card" aria-label="Eingaben">
+<div class="grp">
+<div class="fld"><label for="art">Artikel</label>
+<div class="in2"><input id="art" placeholder="Art.-Nr. oder Titel (optional)"></div></div>
+<div class="fld"><label for="ek">Einkaufspreis</label>
+<div class="in2"><input id="ek" type="number" inputmode="decimal" min="0" step="0.01" value="40"><span class="tg" data-f="ek"><button type="button" data-v="n" aria-pressed="true">netto</button><button type="button" data-v="b" aria-pressed="false">brutto</button></span></div></div>
+<div class="fld"><label for="m">Zielmarge</label>
+<div class="in2"><input id="m" type="number" min="0" max="80" step="1" value="30"><span class="u">% vom Netto-VK</span></div></div>
+</div>
+<div class="grp">
+<div class="fld"><label>Versand</label><div class="seg" id="ship" role="group" aria-label="Versandart"><span class="knob"></span>
+<button type="button" data-v="paket" aria-pressed="true">Paket</button>
+<button type="button" data-v="spedi" aria-pressed="false">Spedition</button>
+<button type="button" data-v="none" aria-pressed="false">Ohne</button></div></div>
+<div class="fld" id="pakRow"><label for="n">Pakete</label>
+<div class="step"><button type="button" class="rb" id="nm" aria-label="Ein Paket weniger">−</button>
+<div class="in2"><input id="n" type="number" min="1" step="1" value="1" style="text-align:center"></div>
+<button type="button" class="rb" id="np" aria-label="Ein Paket mehr">+</button></div></div>
+<div class="fld" id="vmRow"><label for="vm">Versandkosten <span>leer = Standard</span></label>
+<div class="in2"><input id="vm" type="number" inputmode="decimal" min="0" step="0.01"><span class="tg" data-f="vm"><button type="button" data-v="n" aria-pressed="true">netto</button><button type="button" data-v="b" aria-pressed="false">brutto</button></span></div></div>
+<div class="fld" id="modeRow"><label>Versand im Preis?</label>
+<div class="seg" id="mode" role="group" aria-label="Versand im Preis"><span class="knob"></span>
+<button type="button" data-v="auto" aria-pressed="true">Automatisch</button>
+<button type="button" data-v="inc" aria-pressed="false">Ja</button>
+<button type="button" data-v="sep" aria-pressed="false">Separat</button></div>
+<p class="note" id="modeHint"></p></div>
+</div>
+<div class="grp">
+<div class="fld"><label for="fix">Eigenen Preis testen</label>
+<div class="in2"><input id="fix" type="number" inputmode="decimal" min="0" step="0.01" placeholder="optional"><span class="tg" data-f="fix"><button type="button" data-v="n" aria-pressed="false">netto</button><button type="button" data-v="b" aria-pressed="true">brutto</button></span></div></div>
+</div>
+<div class="grp">
+<details><summary>Einstellungen</summary>
+<div class="g2">
+<div class="fld"><label for="cP">Paket</label><div class="in2"><input id="cP" type="number" min="0" step="0.01" value="11.68"><span class="u">€ netto</span></div></div>
+<div class="fld"><label for="cS">Spedition</label><div class="in2"><input id="cS" type="number" min="0" step="0.5" value="72"><span class="u">€ netto</span></div></div>
+<div class="fld"><label for="lim">Im Preis bis</label><div class="in2"><input id="lim" type="number" min="0" step="1" value="30"><span class="u">€</span></div></div>
+<div class="fld"><label for="fee">Amazon-Gebühr</label><div class="in2"><input id="fee" type="number" min="0" max="50" step="0.5" value="15"><span class="u">%</span></div></div>
+<div class="fld"><label for="vat">MwSt.</label><div class="in2"><input id="vat" type="number" min="0" step="1" value="19"><span class="u">%</span></div></div>
+</div>
+<p class="note"><i>i</i>Paket = 13,90 € brutto · Gebühr pauschal (real 13 %), mind. 0,30 € · Spedition: Beispielwert</p>
+</details>
+</div>
+<div class="btns">
+<button type="button" class="btn p" id="copy">Ergebnis kopieren</button>
+<button type="button" class="btn s" id="reset">Zurücksetzen</button>
+</div>
+</section>
+<style>
+.out{display:grid;gap:24px;position:sticky;top:80px}
+@media(max-width:900px){.out{position:static}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.hero .k{font-size:13.5px;color:var(--mute);font-weight:500;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.price{font-size:clamp(46px,7vw,68px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:10px 0 8px}
+.price{white-space:nowrap}
+.price small{font-size:.42em;font-weight:600;letter-spacing:0;color:var(--mute);margin-left:4px}
+.hero .s{color:var(--mute);font-size:14px}
+.st{border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.st.ok{background:var(--oksoft);color:var(--ok)}.st.wa{background:var(--warnsoft);color:var(--warn)}.st.no{background:var(--redsoft);color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpi{background:var(--soft);border-radius:18px;padding:14px 16px}
+.kpi .l{font-size:12.5px;color:var(--mute)}
+.kpi .v{font-size:22px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+.kpi.r .v{color:var(--mc,var(--red))}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpis .kpi:first-child{grid-column:1/-1}}
+</style>
+<div class="out" aria-live="polite">
+<section class="card">
+<div class="hero">
+<div>
+<div class="k"><span id="oLbl">Empfohlener Verkaufspreis</span><span class="pill" id="oArt" hidden></span></div>
+<div class="price" id="oVK">–</div>
+<div class="s" id="oSub"></div>
+</div>
+<span class="st ok" id="oSt"></span>
+</div>
+<div class="kpis">
+<div class="kpi"><div class="l">Verkaufspreis netto</div><div class="v" id="kN">–</div></div>
+<div class="kpi r"><div class="l">Marge</div><div class="v" id="kM">–</div></div>
+<div class="kpi r"><div class="l">Marge vom Netto-VK</div><div class="v" id="kP">–</div></div>
+</div>
+</section>
+<style>
+.split{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:600px){.split{grid-template-columns:minmax(0,1fr);justify-items:center}}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:30;stroke-linecap:butt;transition:stroke-dasharray .35s,stroke-dashoffset .35s}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font-size:28px;letter-spacing:-.02em;color:var(--mc,var(--red))}
+.ring .c span{font-size:12.5px;color:var(--mute)}
+.card h2{font-size:16px;font-weight:600;margin:0 0 18px;display:flex;justify-content:space-between;align-items:center}
+.card h2 span{font-size:12.5px;font-weight:500;color:var(--mute)}
+.ls{width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:4px 12px;align-items:center;padding:9px 0}
+.row .n{display:flex;align-items:center;gap:10px;font-weight:500}
+.row .n i{width:10px;height:10px;border-radius:50%;flex:none}
+.row .n small{color:var(--mute);font-weight:400;font-size:12.5px}
+.row .e{text-align:right;font-weight:600}
+.row .p{text-align:right;color:var(--mute);font-size:13.5px}
+.row .b{grid-column:1/-1;height:6px;border-radius:999px;background:var(--soft);overflow:hidden}
+.row .b div{height:100%;border-radius:999px;transition:width .35s}
+.row.mg .n,.row.mg .e{color:var(--mc,var(--red));font-weight:700}
+@media(max-width:560px){.row .n{flex-wrap:wrap;row-gap:0}.row .n small{flex-basis:100%;padding-left:20px}.nav .pill{display:none}}
+.tot{display:flex;justify-content:space-between;margin-top:8px;padding-top:14px;border-top:1px solid var(--line);font-weight:700}
+.alert{border-radius:16px;padding:12px 16px;font-size:14px;font-weight:500;margin-top:16px}
+.alert.no{background:var(--redsoft);color:var(--red)}
+.alert.in{background:var(--soft)}
+.alert b{font-size:16px}
+.foot{font-size:12.5px;color:var(--mute);margin:8px 2px 0}
+.rw{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}.rw summary{font-size:13px;color:var(--mute);font-weight:500}
+</style>
+<section class="card">
+<h2>Kostenaufteilung <span id="oBase"></span></h2>
+<div class="split">
+<div class="ring"><svg viewBox="0 0 200 200" id="ring"></svg>
+<div class="c"><b id="rP">–</b><span>Marge</span></div></div>
+<div class="ls"><div id="rows"></div>
+<div class="tot"><span>Verkaufspreis brutto</span><span id="oTot"></span></div></div>
+</div>
+<div id="alerts"></div>
+<details class="rw"><summary>Rechenweg</summary><p class="foot" id="oFoot"></p></details>
+</section>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const COL={ek:'var(--ink)',ship:'var(--grey)',amz:'var(--amz)',vat:'var(--vat)',mg:'var(--mc,var(--red))'};
+const eur=v=>v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const pct=v=>v.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+const up90=b=>Math.max(Math.ceil(Math.round((b-0.9)*1e6)/1e6)+0.9,0.9);
+const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:0};
+const KEYS=['art','ek','m','n','vm','fix','cP','cS','lim','vat','fee'];
+const DEF={};KEYS.forEach(k=>DEF[k]=$(k).value);
+let ship='paket',mode='auto',last='',BR={ek:false,vm:false,fix:true};
+function setTg(){document.querySelectorAll('.tg').forEach(g=>{for(const b of g.children)b.setAttribute('aria-pressed',(b.dataset.v==='b')===BR[g.dataset.f])})}
+document.querySelectorAll('.tg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;BR[g.dataset.f]=b.dataset.v==='b';setTg();calc()}));
+function knob(id){const g=$(id),bs=[...g.querySelectorAll('button')],i=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true'),k=g.querySelector('.knob');
+k.style.width=`calc((100% - 8px)/${bs.length})`;k.style.transform=`translateX(${Math.max(i,0)*100}%)`}
+function setSeg(id,v){for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===v);knob(id)}
+function seg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setSeg(id,b.dataset.v);cb(b.dataset.v);calc()})}
+seg('ship',v=>ship=v);seg('mode',v=>mode=v);
+function ring(parts,B){
+const r=78,C=2*Math.PI*r,gap=parts.length>1?2:0;let off=0;
+$('ring').innerHTML=`<circle cx="100" cy="100" r="${r}" style="stroke:var(--soft)"></circle>`+parts.map(p=>{
+const len=Math.max(p.v/B*C-gap,0.01),s=`<circle cx="100" cy="100" r="${r}" style="stroke:${p.c}" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off-gap/2}"></circle>`;off+=p.v/B*C;return s}).join('');
+}
+function calc(){
+const p=num('fee')/100,m=num('m')/100,t=1+num('vat')/100,ek=num('ek')/(BR.ek?t:1);
+$('pakRow').hidden=ship!=='paket';$('modeRow').hidden=ship==='none';$('vmRow').hidden=ship==='none';
+const Vs=ship==='paket'?num('cP')*Math.max(1,Math.round(num('n'))):ship==='spedi'?num('cS'):0,man=ship!=='none'&&$('vm').value!=='',V=ship==='none'?0:man?num('vm')/(BR.vm?t:1):Vs,lim=num('lim');
+$('vm').placeholder=eur(BR.vm?Vs*t:Vs);
+const inc=ship==='none'||mode==='inc'||(mode==='auto'&&V<=lim);
+$('modeHint').innerHTML='<i>i</i>'+(mode==='auto'?`${eur(V)} netto → ${inc?'im Preis':'separat'} (Grenze ${eur(lim)})`:inc?'immer im Preis':'separat über Versandvorlage');
+const base=ek+(inc?V:0),den=(1-m)/t-p;
+let rec=den>0?base/den:NaN;if(isFinite(rec)&&rec*p<0.30)rec=(base+0.30)/((1-m)/t);
+const recR=isFinite(rec)?up90(rec):NaN,fixed=$('fix').value!==''&&num('fix')>0,B=fixed?num('fix')*(BR.fix?1:t):recR;
+const a=$('art').value.trim();$('oArt').hidden=!a;$('oArt').textContent=a;
+if(!isFinite(B)||B<=0){$('oVK').textContent='–';$('oSub').textContent='Zielmarge ist für diese Gebühr zu hoch.';['kN','kM','kP','rP'].forEach(k=>$(k).textContent='–');$('rows').innerHTML='';$('ring').innerHTML='';$('alerts').innerHTML='';$('oSt').hidden=true;last='';return}
+const N=B/t,vat=B-N,amz=Math.max(p*B,0.30),sh=inc?V:0,mg=N-ek-amz-sh,mp=mg/N*100;
+const parts=[{n:'Einkauf',d:'netto',v:ek,c:COL.ek},{n:'Versand',d:'netto',v:sh,c:COL.ship},{n:'Amazon-Gebühr',d:pct(p*100).replace(',0','')+' vom Preis',v:amz,c:COL.amz},{n:'Mehrwertsteuer',d:num('vat')+' %',v:vat,c:COL.vat},{n:'Marge',d:'',v:mg,c:COL.mg,mg:1}].filter(x=>!(x.n==='Versand'&&!sh));
+$('oLbl').textContent=fixed?'Getesteter Verkaufspreis':'Empfohlener Verkaufspreis';
+$('oVK').innerHTML=eur(B).replace(' €','')+'<small>€ brutto</small>';
+$('oSub').textContent=ship==='none'?'ohne Versand':inc?'Versand inklusive':'zzgl. Versandkosten';
+document.querySelector('.out').style.setProperty('--mc',mg>=0&&mp>=m*100-0.5?'var(--ok)':'var(--red)');
+const st=$('oSt');st.hidden=false;st.className='st '+(mg<0?'no':mp>=m*100-0.5?'ok':'wa');st.textContent=mg<0?'Verlust':mp>=m*100-0.5?'Ziel erreicht':'unter Ziel';
+$('kN').textContent=eur(N);$('kM').textContent=eur(mg);$('kP').textContent=pct(mp);$('rP').textContent=pct(mp);
+$('oBase').textContent=`von ${eur(B)}`;$('oTot').textContent=eur(B);
+ring(parts.filter(x=>x.v>0),B);
+$('rows').innerHTML=parts.map(x=>`<div class="row${x.mg?' mg':''}"><span class="n"><i style="background:${x.c}"></i>${x.n}${x.d?` <small>${x.d}</small>`:''}</span><span class="e">${eur(x.v)}</span><span class="p">${pct(x.v/B*100)}</span><div class="b"><div style="width:${Math.max(x.v,0)/B*100}%;background:${x.c}"></div></div></div>`).join('');
+let al='',sepTxt='';
+if(mg<0)al+=`<div class="alert no">Bei diesem Preis entsteht ein Verlust von <b>${eur(-mg)}</b>.</div>`;
+if(!inc&&V>0){const S=up90(V/(1/t-p));sepTxt=`Versand separat: ${eur(S)} brutto`;
+al+=`<div class="alert in">Versand separat in der Versandvorlage: <b>${eur(S)}</b> brutto<br><span style="color:var(--mute);font-size:12.5px">deckt ${eur(V)} Versandkosten inkl. MwSt. und Amazon-Gebühr</span></div>`}
+$('alerts').innerHTML=al;
+const dN=1-m-p*t,f4=v=>v.toLocaleString('de-DE',{minimumFractionDigits:4,maximumFractionDigits:4});
+const minFee=isFinite(rec)&&den>0&&(base/den)*p<0.30;
+$('oFoot').innerHTML=`Netto-VK = (EK${inc&&V?' + Versand':''}) ÷ (1 − ${pct(m*100)} Marge − ${pct(p*100)} Gebühr × ${f4(t).replace(/0+$/,'').replace(/,$/,'')}) = ${eur(base)} ÷ ${f4(dN)} = ${dN>0?eur(base/dN):'–'}`+
+(minFee?' (Mindestgebühr 0,30 € berücksichtigt)':'')+` · × ${f4(t).replace(/0+$/,'').replace(/,$/,'')} = brutto, auf ,90 € aufgerundet: ${isFinite(recR)?eur(recR):'–'}`+
+(fixed?` · Getestet wird dein Preis ${eur(B)}`:'');
+last=[a||'Artikel',`Amazon-VK: ${eur(B)} brutto (netto ${eur(N)})`,...parts.map(x=>`${x.n}: ${eur(x.v)} (${pct(x.v/B*100)})`),sepTxt].filter(Boolean).join('\n');
+try{localStorage.setItem('k60amz5',JSON.stringify({v:Object.fromEntries(KEYS.map(k=>[k,$(k).value])),ship,mode,BR}))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem('k60amz5')||'null');if(s){KEYS.forEach(k=>{if(s.v&&s.v[k]!=null)$(k).value=s.v[k]});ship=s.ship||ship;mode=s.mode||mode;if(s.BR)BR=Object.assign(BR,s.BR)}}catch(e){}
+setTg();
+setSeg('ship',ship);setSeg('mode',mode);
+KEYS.forEach(k=>$(k).addEventListener('input',calc));
+$('nm').addEventListener('click',()=>{$('n').value=Math.max(1,Math.round(num('n'))-1);calc()});
+$('np').addEventListener('click',()=>{$('n').value=Math.max(1,Math.round(num('n'))+1);calc()});
+$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText(last);b.textContent='Kopiert ✓'}catch(e){b.textContent='Nicht möglich'}setTimeout(()=>b.textContent='Ergebnis kopieren',1600)});
+$('reset').addEventListener('click',()=>{const keep=['cP','cS','lim','vat','fee'];KEYS.forEach(k=>{if(!keep.includes(k))$(k).value=DEF[k]});ship='paket';mode='auto';BR={ek:false,vm:false,fix:true};setTg();setSeg('ship',ship);setSeg('mode',mode);calc()});
+calc();
+}
+{
+const H='0a7fdc984e7812c3b6481009e6cd30aced6a14d7ab5c78e735288a4a99c23506';
+const g=document.getElementById('gate');
+const open=()=>{g.remove();document.body.classList.remove('locked')};
+try{if(localStorage.getItem('k60gate')===H)open()}catch(e){}
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+document.getElementById('gf')?.addEventListener('submit',async e=>{e.preventDefault();
+const v=document.getElementById('gc').value.trim().toLowerCase();
+let h='';try{h=await sha(v)}catch(err){}
+if(h===H){try{localStorage.setItem('k60gate',H)}catch(err){}open()}
+else{document.getElementById('ge').textContent='Code falsch – bitte erneut versuchen.';document.getElementById('gc').select()}});
+}
+</script>
+</body>
+</html>
